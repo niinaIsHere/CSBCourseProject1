@@ -8,4 +8,5 @@ urlpatterns = [
     path('logout/', views.logout_view, name='logout_view'),
     path('add/', views.add_note, name='add'),
     path('delete/', views.delete_note, name='delete'),
+    path('validate_pin/<int:note_id>/', views.validate_pin, name='validate_pin')
     ]

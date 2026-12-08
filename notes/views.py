@@ -5,6 +5,8 @@ from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from django.contrib.auth.hashers import make_password, check_password
+
 
 import logging
 
@@ -68,17 +70,23 @@ def add_note(request):
         with connection.cursor() as cursor:
             user=request.user
             title=request.POST['title']
-            content=request.POST['content']        
+            content=request.POST['content']
+            pin=request.POST['pin']
 
-            sql_executable = f"""INSERT INTO notes_note (user_id, title, content)
-                                VALUES ('{user.id}', '{title}', '{content}')"""
+            # [FLAW 2]: Cryptographic Failures
+#            if pin:
+#                pin = make_password(pin)
+
+            sql_executable = f"""INSERT INTO notes_note (user_id, title, content, pin)
+                                VALUES ('{user.id}', '{title}', '{content}', '{pin}')"""
             cursor.execute(sql_executable)
 
         # [FLAW 3]: Injection
 #        Note.objects.create(
 #            user=request.user,
 #            title=request.POST['title'],
-#            content=request.POST['content']
+#            content=request.POST['content'],
+#            pin=request.POST['pin']
 #        )
 
     return redirect('index')
@@ -89,11 +97,40 @@ def delete_note(request):
         note_id = request.POST.get('note_id')
 
         # [FLAW 1]: Broken Access Control
-        # note = Note.objects.get(id=note_id)
-        # if note.user != request.user:
-        #   return redirect('index')
-        # else:
-        #   note.delete()
+#        note = Note.objects.get(id=note_id)
+#        if note.user != request.user:
+#          print("not authenticated to delete")
+#          return redirect('index')
+#        else:
+#          note.delete()
 
         Note.objects.filter(id=note_id).delete()
     return redirect('index')
+
+
+def validate_pin(request, note_id):
+    notes = Note.objects.all()
+
+    if request.method == 'POST':
+        note = Note.objects.get(id = note_id)
+        attempted_pin = request.POST['open_note_pin']
+
+
+        if attempted_pin == note.pin:
+            unlocked_id = note_id
+            return render(request, 'index.html', {
+                'notes': notes,
+                'unlocked_id': unlocked_id
+            })
+
+        # [FLAW 2]: Cryptographic Failures
+#        if check_password(attempted_pin, note.pin):
+#            unlocked_id = note_id
+#            return render(request, 'index.html', {
+#                'notes': notes,
+#                'unlocked_id': unlocked_id
+#            })
+
+    return render(request, 'index.html', {
+        'notes': notes,
+    })

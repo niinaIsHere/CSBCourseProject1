@@ -18,6 +18,8 @@
         <input type="text" name="title" />
         <p>Content</p>
         <input type="text" name="content" />
+        <p>Pin</p>
+        <input type="text" name="pin" />
         <br />
         <input type="submit" value="submit" />
       </form>
@@ -26,6 +28,17 @@
     <h3>Thoughts we've wanted to remember and share:</h3>
     {% for note in notes %}
     <div style="border: 1px solid black; padding: 10px; margin: 10px">
+      <p>
+        <b><em>Thought number {{note.id}}</em></b>
+      </p>
+      {% if note.pin and unlocked_id != note.id %}
+      <form method="post" action="{% url 'validate_pin' note.id %}">
+        {% csrf_token %}
+        <p>Give pin</p>
+        <input type="text" name="open_note_pin" />
+        <input type="submit" value="submit" />
+      </form>
+      {% else %}
       <p><b>{{ note.title }}</b></p>
       <p>{{ note.content }}</p>
       <p><em>Posted by {{ note.user.username }}</em></p>
@@ -35,7 +48,7 @@
         <input type="hidden" name="note_id" value="{{ note.id }}" />
         <input type="submit" value="delete" />
       </form>
-      {% endif %}
+      {% endif %} {% endif %}
     </div>
     {% endfor %}
   </body>
