@@ -1,0 +1,42 @@
+<!doctype html>
+
+<html>
+  <body>
+    {% if user.is_authenticated %}
+    <p><em>logged in as {{ user.username }}</em></p>
+    <button><a href="{% url 'logout_view' %}">logout</a></button>
+    {% else %}
+    <button><a href="{% url 'login_view' %}">login</a></button>
+    <button><a href="{% url 'register' %}">register</a></button>
+    {% endif %}
+    <h1>The Thought Catalogue</h1>
+    <div style="border: 1px solid blueviolet; padding: 10px; margin: 10px">
+      <p>Post a New Thought</p>
+      <form method="post" action="{% url 'add' %}">
+        {% csrf_token %}
+        <p>Title</p>
+        <input type="text" name="title" />
+        <p>Content</p>
+        <input type="text" name="content" />
+        <br />
+        <input type="submit" value="submit" />
+      </form>
+    </div>
+    <br />
+    <h3>Thoughts we've wanted to remember and share:</h3>
+    {% for note in notes %}
+    <div style="border: 1px solid black; padding: 10px; margin: 10px">
+      <p><b>{{ note.title }}</b></p>
+      <p>{{ note.content }}</p>
+      <p><em>Posted by {{ note.user.username }}</em></p>
+      {% if user.is_authenticated and user.username == note.user.username %}
+      <form method="post" action="{% url 'delete' %}">
+        {% csrf_token %}
+        <input type="hidden" name="note_id" value="{{ note.id }}" />
+        <input type="submit" value="delete" />
+      </form>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </body>
+</html>

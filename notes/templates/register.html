@@ -1,0 +1,26 @@
+<!doctype html>
+
+<html>
+  <body>
+    <button><a href="{% url 'index' %}">home page</a></button>
+
+    {% if errors %}
+    <ul>
+      {% for error in errors %}
+      <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h2>Join the Thought Catalogue</h2>
+    <form method="post" action="{% url 'register' %}">
+      {% csrf_token %}
+      <p>username</p>
+      <input type="text" name="username" />
+      <p>password</p>
+      <input type="password" name="password" />
+      <br />
+      <input type="submit" value="register" />
+    </form>
+  </body>
+</html>
