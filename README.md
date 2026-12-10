@@ -29,7 +29,7 @@ git clone https://github.com/niinaIsHere/CSBCourseProject1.git
 ```bash
 cd CSBCourseProject1
 ```
-4. Create virtual environment and activate it
+4. Create virtual environment and activate it  
 Linux and Mac:  
 ```bash
 python3 -m venv venv
