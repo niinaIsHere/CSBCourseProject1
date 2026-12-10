@@ -23,7 +23,7 @@ This app includes five deliberately added security flaws:
 ### Installing and running the app
 1. clone the repository
 ```bash
-git clone (https://github.com/niinaIsHere/CSBCourseProject1.git)
+git clone https://github.com/niinaIsHere/CSBCourseProject1.git
 ```
 3. Move inside repository folder
 ```bash
