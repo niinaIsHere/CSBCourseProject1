@@ -10,6 +10,7 @@ Users are able to also delete their own thought postings.
 Registering a user, logging in and logging out are all enabled.  
 
 Inside the application, the 'thought posts' are referred to as 'notes' for convenience.  
+Notes are only referred to as thoughts when references are visible to users.
 
 ### Flaws
 This app includes five deliberately added security flaws:
